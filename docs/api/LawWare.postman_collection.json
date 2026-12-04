@@ -1,0 +1,949 @@
+{
+  "info": {
+    "name": "LawWare Backend | Pruebas locales",
+    "description": "Colección para el backend Express local. Ejecuta las carpetas Estado y Aprendizaje sin credenciales. En Rutas protegidas, deja accessToken vacío para verificar HTTP 401 o usa un access token válido de la API local de Auth0. Los servicios protegidos de negocio siguen pendientes y devuelven HTTP 501 con un token válido. Usa valores ficticios para los identificadores.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "moduleId",
+      "value": "modulo-ejemplo",
+      "type": "string"
+    },
+    {
+      "key": "lessonId",
+      "value": "leccion-ejemplo",
+      "type": "string"
+    },
+    {
+      "key": "caseId",
+      "value": "caso-ejemplo",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Estado del servidor",
+      "item": [
+        {
+          "name": "Inicio del backend",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Mensaje de inicio\", function () {",
+                  "  pm.expect(pm.response.text()).to.equal('Backend funcionando correctamente');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Salud del proceso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Estado del proceso\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('status', 'ok');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aprendizaje de demostración",
+      "description": "Disponible en desarrollo. Usa datos de ejemplo.",
+      "item": [
+        {
+          "name": "Consultar ruta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/demo/aprendizaje/ruta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "aprendizaje",
+                "ruta"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Devuelve una lista de mundos\", function () {",
+                  "  pm.expect(pm.response.json()).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar lección",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/demo/aprendizaje/leccion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "aprendizaje",
+                "leccion"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Devuelve las secciones de la lección\", function () {",
+                  "  pm.expect(pm.response.json()).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar opciones del caso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/demo/aprendizaje/caso",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "aprendizaje",
+                "caso"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Devuelve cuatro opciones\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.lengthOf(4);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Calcular resultado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/demo/aprendizaje/resultado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "aprendizaje",
+                "resultado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"b\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Devuelve la consecuencia de la opción\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('id', JSON.parse(pm.request.body.raw).optionId);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validar una opción inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/demo/aprendizaje/resultado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "aprendizaje",
+                "resultado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"optionId\": \"inexistente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Rechaza la opción desconocida\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', 'INVALID_DECISION');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rutas protegidas",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{accessToken}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Comprobar sesión",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Comprueba un access token válido de la API de Auth0. Sin token debe responder 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 200 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  if (pm.response.code === 200) pm.expect(pm.response.json()).to.have.property('authenticated', true); else pm.expect(pm.response.json()).to.have.property('error', 'UNAUTHENTICATED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me",
+                "profile"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar perfil",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me",
+                "profile"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar ruta personal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me/learning-path",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me",
+                "learning-path"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar logros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me/achievements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me",
+                "achievements"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar panel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me",
+                "dashboard"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar módulos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "modules"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar módulo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/modules/{{moduleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "modules",
+                "{{moduleId}}"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar lecciones del módulo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/modules/{{moduleId}}/lessons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "modules",
+                "{{moduleId}}",
+                "lessons"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar lección",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lessons/{{lessonId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lessons",
+                "{{lessonId}}"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar progreso",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lessons/{{lessonId}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lessons",
+                "{{lessonId}}",
+                "progress"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar caso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases/{{caseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cases",
+                "{{caseId}}"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Enviar decisión",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cases/{{caseId}}/decisions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cases",
+                "{{caseId}}",
+                "decisions"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar módulos docentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teacher/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teacher",
+                "modules"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear módulo docente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teacher/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teacher",
+                "modules"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Editar módulo docente",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teacher/modules/{{moduleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teacher",
+                "modules",
+                "{{moduleId}}"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publicar módulo docente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/teacher/modules/{{moduleId}}/publish",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teacher",
+                "modules",
+                "{{moduleId}}",
+                "publish"
+              ]
+            },
+            "description": "Ruta protegida. Sin token debe responder 401. Con un token válido, la implementación actual devuelve 501. El contrato de entrada todavía está pendiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado HTTP esperado\", function () {",
+                  "  pm.response.to.have.status(pm.variables.get('accessToken') ? 501 : 401);",
+                  "});",
+                  "pm.test(\"Respuesta esperada del backend\", function () {",
+                  "  pm.expect(pm.response.json()).to.have.property('error', pm.response.code === 401 ? 'UNAUTHENTICATED' : 'FEATURE_NOT_IMPLEMENTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
